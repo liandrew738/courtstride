@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourtStride | Tennis Training</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ee;color:#152b22;font:16px system-ui,sans-serif}button,select{font:inherit;cursor:pointer}header{background:#10271f;color:white;display:flex;align-items:center;justify-content:space-between;padding:18px 6%;gap:20px;flex-wrap:wrap}.brand{font-size:29px;font-weight:850;font-style:italic;letter-spacing:-1.8px;display:flex;align-items:center;gap:12px}.ball{width:36px;height:36px;border-radius:50%;background:#c5f35b;position:relative;overflow:hidden;display:inline-block;transform:rotate(-30deg)}.ball:before,.ball:after{content:"";position:absolute;top:-5px;width:24px;height:44px;border:2px solid #10271f;border-radius:50%}.ball:before{left:-13px}.ball:after{right:-13px}nav{display:flex;gap:22px}nav a{color:#e3ebde;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}.hero{background:#10271f;color:#f6faed;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:48px 6% 65px;gap:25px;overflow:hidden}.eyebrow{color:#c5f35b;font-size:12px;letter-spacing:2.5px;font-weight:750}.hero h1{font-size:clamp(42px,6.5vw,90px);line-height:.98;letter-spacing:-.065em;margin:20px 0}.hero p{color:#d0dece;max-width:510px;line-height:1.6;font-size:18px}.primary{border:0;background:#c5f35b;color:#10271f;padding:14px 24px;border-radius:30px;font-weight:750}.primary:hover{background:#ddff8c}.court{width:100%;border-radius:24px;display:block}.wrap{padding:38px 6% 60px;max-width:1500px;margin:auto}h2{font-size:30px;letter-spacing:-1.2px;margin:0 0 8px}.sub{color:#53665a;margin:0 0 22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px}.stat,.card,.planner{background:white;border:1px solid #dbe2d6;border-radius:18px;padding:22px}.stat strong{display:block;font-size:36px;letter-spacing:-2px}.stat span{color:#53665a;font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{display:flex;flex-direction:column;gap:12px}.tag{font-size:12px;font-weight:750;color:#28533b;background:#e5f3cf;border-radius:20px;padding:5px 10px;align-self:flex-start}.card h3{font-size:22px;margin:0}.card p{color:#53665a;line-height:1.5;margin:0;flex:1}.outline{border:1px solid #9aaa9c;background:transparent;color:#183629;padding:9px 15px;border-radius:24px;font-weight:650;align-self:flex-start}.outline:hover{background:#e5f3cf}.planner{margin-top:36px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}select{padding:10px;border:1px solid #9aaa9c;border-radius:10px;background:white;color:#152b22}#clock{font-size:32px;font-variant-numeric:tabular-nums;font-weight:750}footer{padding:22px 6%;background:#10271f;color:#c8d7c6;font-size:13px}section{scroll-margin-top:20px}@media(max-width:740px){.hero{grid-template-columns:1fr;padding-top:28px}.cards{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:27px}nav{gap:12px}}
+.cards{grid-template-columns:repeat(2,1fr)}@media(max-width:740px){.cards{grid-template-columns:1fr}}.lesson{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#10271f}.card a{color:#28533b;font-size:14px}.eyebrow+h2{margin-top:8px}input[type=file]{font-size:12px}</style>
+</head>
+<body>
+<header><div class="brand"><i class="ball"></i>CourtStride</div><nav><a href="#home">Home</a><a href="#drills">Videos</a><a href="#review">Self-check</a></nav></header>
+<section class="hero" id="home">
+<div><div class="eyebrow">TENNIS TRAINING</div><h1>Find your<br>next stride.</h1><p>Build stronger strokes, practice with purpose, and track every session on court.</p><button class="primary" onclick="document.getElementById('drills').scrollIntoView({behavior:'smooth'})">Explore drills →</button></div>
+<svg class="court" viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a tennis court">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#325d47"/><stop offset="1" stop-color="#122c23"/></linearGradient></defs>
+<rect width="560" height="430" rx="24" fill="url(#sky)"/>
+<circle cx="441" cy="82" r="39" fill="#c5f35b" opacity=".9"/>
+<path d="M0 175L88 109 156 150 225 91 327 153 385 117 560 173V250H0Z" fill="#254637"/>
+<path d="M0 203L560 183V430H0Z" fill="#46755b"/>
+<path d="M160 169L397 169 548 398 12 398Z" fill="#bd693f"/>
+<path d="M180 180L379 180 515 380 45 380Z" fill="#267950" stroke="#f2e9ca" stroke-width="4"/>
+<g fill="none" stroke="#f2e9ca" stroke-width="3"><path d="M202 180L102 380M357 180L458 380M158 224H409M112 310H449M281 224V310"/></g>
+<path d="M139 255L424 255 431 269 132 269Z" fill="#15372d" opacity=".86"/>
+<g stroke="#aac4ac" stroke-width="1" opacity=".8"><path d="M138 260H426M135 265H429"/><path d="M155 255v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14m20-14v14"/></g>
+<path d="M139 249v25m285-25v25" stroke="#d3e4cb" stroke-width="5"/>
+<ellipse cx="405" cy="344" rx="19" ry="6" fill="#15372d" opacity=".55"/><circle cx="402" cy="331" r="12" fill="#c5f35b"/><path d="M394 323q13 6 2 16m15-16q-12 7-2 17" stroke="#577b2c" fill="none" stroke-width="2"/>
+</svg>
+</section>
+<main class="wrap">
+<section id="drills"><div class="eyebrow" style="color:#487337">LEARN THE STROKES</div><h2>Video lessons</h2><p class="sub">Watch your local clips. Use the video selector to match each clip to its stroke.</p>
+<div class="cards">
+<article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/clip-1" data-parts="12" poster="" aria-label="clip-1 tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Groundstroke</span><h3>Forehand</h3><label>Video <select class="clip-picker" data-default="1"><option value="1" selected>Desktop clip 1</option><option value="2">Desktop clip 2</option><option value="3">Desktop clip 3</option></select></label></article>
+<article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/clip-3" data-parts="8" poster="" aria-label="clip-3 tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Groundstroke</span><h3>Backhand</h3><label>Video <select class="clip-picker" data-default="3"><option value="1">Desktop clip 1</option><option value="2">Desktop clip 2</option><option value="3" selected>Desktop clip 3</option></select></label></article>
+<article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/clip-2" data-parts="9" poster="" aria-label="clip-2 tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Serve</span><h3>Serve</h3><label>Video <select class="clip-picker" data-default="2"><option value="1">Desktop clip 1</option><option value="2" selected>Desktop clip 2</option><option value="3">Desktop clip 3</option></select></label></article>
+<article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/slice" data-parts="6" poster="" aria-label="slice tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Slice</span><h3>Slice</h3></article>
+<article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/volley" data-parts="4" poster="" aria-label="volley tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Net play</span><h3>Volley</h3></article>
+<article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/smash" data-parts="1" poster="" aria-label="smash tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Overhead</span><h3>Smash</h3></article>
+</div></section>
+<section class="planner" id="review"><div class="eyebrow" style="color:#487337">PRACTICE REVIEW</div><h2>Check your technique</h2><p class="sub">Choose a short video of one stroke. Film your whole body from the side or at an angle.</p>
+<div class="controls"><label>Stroke <select id="stroke"><option value="forehand">Forehand</option><option value="backhand">Backhand</option><option value="serve">Serve</option><option value="slice">Slice</option><option value="volley">Volley</option><option value="smash">Smash</option></select></label><label><input id="tennisOnly" type="checkbox"> I confirm this video is about tennis</label><label class="outline">Choose video <input id="upload" type="file" accept="video/*" disabled style="max-width:210px"></label></div>
+<video id="preview" controls playsinline style="display:none;width:min(100%,640px);margin-top:20px;border-radius:14px;background:#10271f"></video>
+<div class="controls"><button class="primary" id="analyze" disabled>Check my technique</button></div>
+<p id="feedback" role="status" style="line-height:1.6;white-space:pre-line">Your video stays on this device. Analysis loads a pose model from the internet and may take a minute.</p>
+</section></main><footer>CourtStride · Tennis training</footer>
+<script type="module">
+document.querySelectorAll('.clip-picker').forEach(picker=>{
+ const video=picker.closest('.card').querySelector('video');
+ const key='courtstride-clip-'+picker.dataset.default;
+ try{picker.value=localStorage.getItem(key)||picker.dataset.default}catch(e){}
+ const update=()=>{const clips={'1':['videos/clip-1',12],'2':['videos/clip-2',9],'3':['videos/clip-3',8]};const clip=clips[picker.value];video.pause();video.removeAttribute('src');video.dataset.clip=clip[0];video.dataset.parts=clip[1];const load=video.nextElementSibling;load.disabled=false;load.textContent='Load lesson video';try{localStorage.setItem(key,picker.value)}catch(e){}};
+ update();picker.onchange=update;
+});
+document.querySelectorAll('.load-clip').forEach(button=>{button.onclick=async()=>{const v=button.previousElementSibling;button.disabled=true;button.textContent='Loading video…';try{const parts=[];for(let i=1;i<=Number(v.dataset.parts);i++){const r=await fetch(v.dataset.clip+'.part'+String(i).padStart(3,'0'));if(!r.ok)throw new Error('part');parts.push(await r.blob())}v.src=URL.createObjectURL(new Blob(parts,{type:'video/quicktime'}));await v.play();button.textContent='Video ready'}catch(e){button.textContent='Could not load video';button.disabled=false}}});
+const upload=document.getElementById('upload'), tennisOnly=document.getElementById('tennisOnly'), video=document.getElementById('preview'), button=document.getElementById('analyze'), feedback=document.getElementById('feedback');
+let url, detector;
+tennisOnly.onchange=()=>{upload.disabled=!tennisOnly.checked;if(!tennisOnly.checked){upload.value='';button.disabled=true;video.pause();video.removeAttribute('src');video.style.display='none';feedback.textContent='Confirm the clip is about tennis before choosing a video.'}};
+upload.onchange=()=>{
+  const file=upload.files[0]; if(!file)return;
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(file);video.src=url;video.style.display='block';button.disabled=true;
+  feedback.textContent='Video selected. Analyze when ready.';
+};
+video.onloadedmetadata=()=>{button.disabled=!Number.isFinite(video.duration)};
+video.onerror=()=>{button.disabled=true;feedback.textContent='This video format could not be opened. Try an MP4 file.'};
+function angle(a,b,c){
+ const u=[a.x-b.x,a.y-b.y],v=[c.x-b.x,c.y-b.y];
+ return Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/(Math.hypot(...u)*Math.hypot(...v)||1))))*180/Math.PI;
+}
+async function seek(t){
+ if(Math.abs(video.currentTime-t)<0.001)return;
+ await new Promise((resolve,reject)=>{video.onseeked=()=>{video.onseeked=null;resolve()};video.currentTime=t;});
+}
+button.onclick=async()=>{
+ button.disabled=true;video.pause();const original=video.currentTime;
+ try{
+  feedback.textContent='Loading the pose model…';
+  if(!detector){
+   const {FilesetResolver,PoseLandmarker}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs');
+   const files=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm');
+   detector=await PoseLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'},runningMode:'IMAGE',numPoses:1});
+  }
+  const stroke=document.getElementById('stroke').value, frames=[];
+  for(let i=0;i<12;i++){
+   feedback.textContent='Checking body positions… '+(i+1)+'/12';
+   await seek(Math.max(0.001,Math.min(video.duration-0.001,video.duration*(i+0.5)/12)));
+   const result=detector.detect(video), p=result.landmarks[0];
+   if(p && [11,12,13,14,15,16].every(n=>(p[n].visibility??1)>0.55))frames.push(p);
+  }
+  if(frames.length<3){feedback.textContent='Too few clear body positions were detected. Try a brighter clip with your full body visible.';return}
+  const elbows=frames.map(p=>[angle(p[11],p[13],p[15]),angle(p[12],p[14],p[16])]);
+  const max=Math.max(...elbows.flat());
+  const raised=frames.some(p=>p[15].y<p[11].y || p[16].y<p[12].y);
+  let tip=stroke==='serve'?(raised?'An arm rose above shoulder level in the sampled frames.':'The sampled frames did not show an arm above shoulder level. Check the toss and reach.'):
+    'The largest estimated elbow angle was '+Math.round(max)+'°. '+(max<100?'Check that you have room to swing through contact.':'Review your contact point and follow through against the lesson.');
+  feedback.textContent='Reviewed '+frames.length+' of 12 sampled frames.\n'+tip+'\nThis is a rough 2D check. Camera angle and timing can change the result. Compare the video with the lesson or ask a coach for a full assessment.';
+ }catch(e){feedback.textContent='Analysis could not load or run. Check your internet connection and try Chrome. You can still review the video using the lessons.'}
+ finally{await seek(Math.min(original,Math.max(0,video.duration-0.001)));button.disabled=false}
+};
+</script></body></html>
