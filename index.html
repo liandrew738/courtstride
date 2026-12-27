@@ -36,11 +36,11 @@
 <article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/volley" data-parts="4" poster="" aria-label="volley tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Net play</span><h3>Volley</h3></article>
 <article class="card"><video class="lesson" controls playsinline preload="none" data-clip="videos/smash" data-parts="1" poster="" aria-label="smash tennis lesson"></video><button class="outline load-clip">Load lesson video</button><span class="tag">Overhead</span><h3>Smash</h3></article>
 </div></section>
-<section class="planner" id="review"><div class="eyebrow" style="color:#487337">PRACTICE REVIEW</div><h2>Check your technique</h2><p class="sub">Choose a short video of one stroke. Film your whole body from the side or at an angle.</p>
+<section class="planner" id="review"><div class="eyebrow" style="color:#487337">PRACTICE REVIEW</div><h2>Let’s work on one thing</h2><p class="sub">Pick a stroke and send a short clip. I’ll give you one clear cue to try on your next few balls.</p>
 <div class="controls"><label>Stroke <select id="stroke"><option value="forehand">Forehand</option><option value="backhand">Backhand</option><option value="serve">Serve</option><option value="slice">Slice</option><option value="volley">Volley</option><option value="smash">Smash</option></select></label><label><input id="tennisOnly" type="checkbox"> I confirm this video is about tennis</label><label class="outline">Choose video <input id="upload" type="file" accept="video/*" disabled style="max-width:210px"></label></div>
 <video id="preview" controls playsinline style="display:none;width:min(100%,640px);margin-top:20px;border-radius:14px;background:#10271f"></video>
-<div class="controls"><button class="primary" id="analyze" disabled>Check my technique</button></div>
-<p id="feedback" role="status" style="line-height:1.6;white-space:pre-line">Your video stays on this device. Analysis loads a pose model from the internet and may take a minute.</p>
+<div class="controls"><button class="primary" id="analyze" disabled>Get my coach’s cue</button></div>
+<p id="feedback" role="status" style="line-height:1.6;white-space:pre-line">Your clip stays on this device. Pick one stroke and I’ll help you find a simple focus for the next rep.</p>
 </section></main><footer>CourtStride · Tennis training</footer>
 <script type="module">
 document.querySelectorAll('.clip-picker').forEach(picker=>{
@@ -58,7 +58,7 @@ upload.onchange=()=>{
   const file=upload.files[0]; if(!file)return;
   if(url)URL.revokeObjectURL(url);
   url=URL.createObjectURL(file);video.src=url;video.style.display='block';button.disabled=true;
-  feedback.textContent='Video selected. Analyze when ready.';
+  feedback.textContent='Got it. Pick the stroke you’re practicing, then let’s take a look.';
 };
 video.onloadedmetadata=()=>{button.disabled=!Number.isFinite(video.duration)};
 video.onerror=()=>{button.disabled=true;feedback.textContent='This video format could not be opened. Try an MP4 file.'};
@@ -73,7 +73,7 @@ async function seek(t){
 button.onclick=async()=>{
  button.disabled=true;video.pause();const original=video.currentTime;
  try{
-  feedback.textContent='Loading the pose model…';
+  feedback.textContent='All right, I’m taking a look at your movement…';
   if(!detector){
    const {FilesetResolver,PoseLandmarker}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs');
    const files=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm');
@@ -81,19 +81,28 @@ button.onclick=async()=>{
   }
   const stroke=document.getElementById('stroke').value, frames=[];
   for(let i=0;i<12;i++){
-   feedback.textContent='Checking body positions… '+(i+1)+'/12';
+   feedback.textContent='Watching your movement… '+(i+1)+' of 12 moments';
    await seek(Math.max(0.001,Math.min(video.duration-0.001,video.duration*(i+0.5)/12)));
    const result=detector.detect(video), p=result.landmarks[0];
    if(p && [11,12,13,14,15,16].every(n=>(p[n].visibility??1)>0.55))frames.push(p);
   }
-  if(frames.length<3){feedback.textContent='Too few clear body positions were detected. Try a brighter clip with your full body visible.';return}
+  if(frames.length<3){feedback.textContent='I couldn’t get a clear look at enough of your movement. Try a brighter clip with your whole body in frame, then we’ll take another look.';return}
   const elbows=frames.map(p=>[angle(p[11],p[13],p[15]),angle(p[12],p[14],p[16])]);
   const max=Math.max(...elbows.flat());
   const raised=frames.some(p=>p[15].y<p[11].y || p[16].y<p[12].y);
-  let tip=stroke==='serve'?(raised?'An arm rose above shoulder level in the sampled frames.':'The sampled frames did not show an arm above shoulder level. Check the toss and reach.'):
-    'The largest estimated elbow angle was '+Math.round(max)+'°. '+(max<100?'Check that you have room to swing through contact.':'Review your contact point and follow through against the lesson.');
-  feedback.textContent='Reviewed '+frames.length+' of 12 sampled frames.\n'+tip+'\nThis is a rough 2D check. Camera angle and timing can change the result. Compare the video with the lesson or ask a coach for a full assessment.';
- }catch(e){feedback.textContent='Analysis could not load or run. Check your internet connection and try Chrome. You can still review the video using the lessons.'}
+  const cues={
+   forehand:'Turn your shoulders as the ball is coming. Meet it in front, then let the racket finish over your shoulder.',
+   backhand:'Get your shoulders turned early. Keep the contact point in front and move through the shot toward your target.',
+   serve:'Reach up comfortably to meet the ball, then land balanced. Give yourself time to get set before the next serve.',
+   slice:'Turn early and keep the racket face steady through contact. Send the ball forward toward a clear target.',
+   volley:'Split step as your opponent hits. Keep the racket in front and make a short, firm punch through the ball.',
+   smash:'Turn sideways as you track the ball. Reach up to meet it, then finish balanced and ready for the next shot.'
+  };
+  const observation=stroke==='serve'
+    ?(raised?'I caught your arm reaching above shoulder height in some frames. Good reach.':'I didn’t catch your arm above shoulder height in these frames; a side view may show the reach more clearly.')
+    :'At its widest, your elbow looked about '+Math.round(max)+'° in the frames I could read. Treat that as a rough camera estimate, not a score.';
+  feedback.textContent='Nice work getting a clip in.\n'+observation+'\n\nYour next cue for the '+stroke+': '+cues[stroke]+'\nTry that on five balls, then watch the clip again and see what feels different. This is a simple 2D check, so camera angle and timing can affect what I can see.';
+ }catch(e){feedback.textContent='I couldn’t get the video check running this time. Check your connection and try again, or use the lesson videos to work through the stroke.'}
  finally{await seek(Math.min(original,Math.max(0,video.duration-0.001)));button.disabled=false}
 };
 </script></body></html>
